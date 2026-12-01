@@ -14,4 +14,8 @@ public class SfxManager : MonoBehaviour
         _instance = this;                   //Ernenne dich selber zum Singleton.
         DontDestroyOnLoad(gameObject);
     }
+
+    public static void PlaySound(string key, Vector3 at){
+        //TODO
+    }
 }
