@@ -477,7 +477,7 @@ namespace Unity.FPS.Game
             // play shoot SFX
             if (ShootSfx && !UseContinuousShootSound)
             {
-                m_ShootAudioSource.PlayOneShot(ShootSfx);
+                SfxManager.PlaySound("shoot_laser", transform.position);
             }
 
             // Trigger attack animation if there is any
