@@ -20,9 +20,15 @@ public class SfxManager : MonoBehaviour
 
         _instance = this;                   //Ernenne dich selber zum Singleton.
         DontDestroyOnLoad(gameObject);
-
-        Instantiate(new AudioSource(), transform);
-
+        GameObject dummySource = new GameObject();
+        dummySource.AddComponent<AudioSource>();
+        dummySource.name = "PoolAudioSource";
+        for (int i = 0; i < _sources.Capacity; i++){
+            GameObject newestSource = new GameObject();
+            newestSource.AddComponent<AudioSource>();
+            _sources.Add(Instantiate(dummySource, transform).GetComponent<AudioSource>());
+        }
+        
         var allClasses = Resources.LoadAll<SFXClass>("SFXClasses");
         foreach (var sfxClass in allClasses){
             _instance._classes[sfxClass.name] = sfxClass;
